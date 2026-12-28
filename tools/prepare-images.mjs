@@ -68,3 +68,25 @@ x.font = "700 22px sans-serif";
 x.fillText("ELEMENTOS SINTERIZADOS E PLISSADOS · 1 µm GRAU CULINÁRIO", 64, 560);
 await fs.writeFile("public/social-cover.png", await c.encode("png"));
 console.log("ok");
+
+// Topo no padrão da LP 01: ambiente industrial (mesmo arquivo da LP 01 da PROFILTRO) e produto recortado.
+{
+  const amb = await src("hero-ambiente.jpg");
+  for (const w of [960, 1600]) await webp(amb, "hero-ambiente", w);
+  const prod = await src("vapor-elementos.png");
+  const t = createCanvas(prod.width, prod.height);
+  const tx = t.getContext("2d");
+  tx.drawImage(prod, 0, 0);
+  const d = tx.getImageData(0, 0, prod.width, prod.height).data;
+  let x0 = prod.width, y0 = prod.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < prod.height; y++)
+    for (let x = 0; x < prod.width; x++)
+      if (d[(y * prod.width + x) * 4 + 3] > 8) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const c = createCanvas(w, h);
+  c.getContext("2d").drawImage(prod, x0, y0, w, h, 0, 0, w, h);
+  await fs.writeFile("public/images/hero-produto.webp", await c.encode("webp", 90));
+  console.log(`hero-produto.webp ${w}x${h}`);
+}

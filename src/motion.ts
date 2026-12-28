@@ -30,7 +30,7 @@ if (!reduced) {
   update();
 
   // Contagem do número da faixa de provas, sincronizada com a entrada do hero
-  const counter = document.querySelector<HTMLElement>(".trust-experience > strong");
+  const counter = document.querySelector<HTMLElement>(".trust-experience strong");
   const target = Number(counter?.textContent?.trim());
   if (counter && Number.isFinite(target) && target > 0) {
     counter.setAttribute("aria-label", String(target));
@@ -80,18 +80,23 @@ if (!reduced && finePointer) {
     });
   }
 
-  // Parallax suave do diagrama do hero
-  const hero = document.querySelector<HTMLElement>(".hero-reference");
-  const orbit = hero?.querySelector<SVGElement>(".strategy-orbit");
-  if (hero && orbit) {
-    orbit.style.transition = "transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1)";
+  // Parallax do topo: o ambiente desliza para um lado e o produto para o outro
+  const hero = document.querySelector<HTMLElement>(".hp-main");
+  const bg = hero?.querySelector<HTMLElement>(".hp-bg");
+  const prod = hero?.querySelector<HTMLElement>(".hp-prod");
+  if (hero && bg && prod) {
+    const ease = "0.9s cubic-bezier(0.2, 0.7, 0.2, 1)";
+    bg.style.transition = `transform ${ease}`;
+    prod.style.transition = `margin ${ease}`;
     hero.addEventListener("pointermove", (event) => {
       const x = event.clientX / innerWidth - 0.5;
       const y = event.clientY / innerHeight - 0.5;
-      orbit.style.transform = `translate3d(${(x * -14).toFixed(1)}px, ${(y * -10).toFixed(1)}px, 0)`;
+      bg.style.transform = `scale(1.07) translate3d(${(x * -12).toFixed(1)}px, ${(y * -8).toFixed(1)}px, 0)`;
+      prod.style.margin = `0 0 ${(y * 8).toFixed(1)}px ${(x * 18).toFixed(1)}px`;
     });
     hero.addEventListener("pointerleave", () => {
-      orbit.style.transform = "";
+      bg.style.transform = "";
+      prod.style.margin = "";
     });
   }
 }

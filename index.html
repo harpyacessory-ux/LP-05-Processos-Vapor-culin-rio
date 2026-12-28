@@ -159,355 +159,113 @@
     </header>
 
     <main id="conteudo">
-      <section class="hero hero-reference" data-motion-paused="true" aria-labelledby="hero-title">
-        <svg
-          class="hero-ribbons"
-          viewBox="0 0 1888 760"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <linearGradient
-              id="ribbon-right"
-              x1=".12"
-              y1=".85"
-              x2=".95"
-              y2=".18"
-              gradientUnits="objectBoundingBox"
-            >
-              <stop stop-color="#8f9bc9" stop-opacity=".46" />
-              <stop offset=".48" stop-color="#c2c9e5" stop-opacity=".19" />
-              <stop offset="1" stop-color="#f6f7fb" stop-opacity=".06" />
-            </linearGradient>
-            <linearGradient id="ribbon-left" x1="0" y1="0" x2=".8" y2="1">
-              <stop stop-color="#b0badd" stop-opacity=".3" />
-              <stop offset="1" stop-color="#f7f8fc" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="ribbon-edge" x1="0" y1="1" x2="1" y2="0">
-              <stop stop-color="#586cae" stop-opacity=".72" />
-              <stop offset=".65" stop-color="#9ca9d4" stop-opacity=".32" />
-              <stop offset="1" stop-color="#e4e7f2" stop-opacity=".2" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 470C132 483 225 568 303 670C167 646 53 649 0 690Z"
-            fill="url(#ribbon-left)"
-          />
-          <path
-            d="M1032 685C1439 692 1716 588 1888 330V482C1661 655 1393 687 1032 685Z"
-            fill="url(#ribbon-right)"
-          />
-          <path
-            d="M1032 685C1439 692 1716 588 1888 330"
-            fill="none"
-            stroke="url(#ribbon-edge)"
-            stroke-width=".8"
-          />
-          <path
-            d="M1032 685C1393 687 1661 655 1888 482"
-            fill="none"
-            stroke="#8f9dc9"
-            stroke-opacity=".45"
-            stroke-width=".7"
-          />
-          <path
-            d="M846 688C896 401 1120 113 1542 12C1686-22 1794-46 1888-52"
-            fill="none"
-            stroke="#7b8abd"
-            stroke-opacity=".55"
-            stroke-width=".65"
-          />
+      <section class="hero-produto" aria-labelledby="hero-title">
+        <svg width="0" height="0" class="hp-defs" aria-hidden="true" focusable="false">
+          <clipPath id="hp-curva" clipPathUnits="objectBoundingBox">
+            <path d="M.2 0C.1 .16 0 .35 0 .555C0 .73 .075 .9 .2 1L.576 1C.8 .89 .955 .69 1 .3L1 0Z" />
+          </clipPath>
+          <clipPath id="hp-curva-mobile" clipPathUnits="objectBoundingBox">
+            <path d="M0 .17C.2 .04 .5 0 1 .03L1 1L0 1Z" />
+          </clipPath>
         </svg>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot"></span><span>Filtração de vapor grau culinário</span>
-            </p>
-            <h1 id="hero-title">
-              Filtro de vapor<br />culinário em aço<br /><em>inox 316L.</em>
-            </h1>
-            <p class="hero-description">
-              Elementos sinterizados e plissados Parker de 1 µm grau culinário,
-              para o vapor que toca alimentos, bebidas e equipamentos.
-            </p>
-            <div class="hero-actions">
-              <a class="button" href="#cotacao" data-service="hero"
-                >Solicitar cotação <svg class="icon"><use href="#i-up-right" /></svg></a
-              >
-              <a class="text-link" href="#cotacao" data-service="dados-do-vapor"
-                >Enviar dados do vapor <svg class="icon"><use href="#i-arrow" /></svg></a
-              >
+        <div class="hp-main">
+          <svg class="hp-ondas" viewBox="0 0 1672 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="hp-onda-1" x1="0" y1="1" x2="0.9" y2="0">
+                <stop offset="0.25" stop-color="#d4daf3" stop-opacity="0" />
+                <stop offset="1" stop-color="#d4daf3" stop-opacity="0.85" />
+              </linearGradient>
+              <linearGradient id="hp-onda-2">
+                <stop stop-color="#d4daf3" stop-opacity="0.75" />
+                <stop offset="1" stop-color="#d4daf3" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <circle cx="800" cy="300" r="290" fill="url(#hp-onda-1)" />
+            <path d="M0 252C50 255 105 290 150 350C200 420 270 490 380 540L150 540C90 510 40 465 0 428Z" fill="url(#hp-onda-2)" />
+          </svg>
+          <div class="container hp-grid">
+            <div class="hp-copy">
+              <p class="hp-eyebrow"><span aria-hidden="true"></span>Filtração de vapor grau culinário</p>
+              <h1 id="hero-title">
+                Filtro de <span class="hp-destaque">vapor culinário</span><br />
+                em aço inox 316L
+              </h1>
+              <p class="hp-text">
+                Elementos sinterizados e plissados Parker de 1 µm grau culinário,
+                para o vapor que toca alimentos, bebidas e equipamentos.
+              </p>
+              <div class="hp-actions">
+                <a class="button" href="#cotacao" data-service="hero">Solicitar cotação <svg class="icon"><use href="#i-arrow" /></svg></a>
+                <span class="hp-sep" aria-hidden="true"></span>
+                <a class="hp-link" href="#cotacao" data-service="dados-do-vapor">Enviar dados do vapor</a>
+              </div>
+              <p class="hp-audience">
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 28V14l7 5v-5l7 5v-5l7 5V4h5v24ZM8 23h3m5 0h3m5 0h3" /></svg>
+                <span>Atendimento B2B somente para indústrias. <br />Não atendemos uso residencial nem automotivo.</span>
+              </p>
             </div>
-            <p class="hero-audience">
-              <span class="hero-tag">Atendimento B2B</span>
-              <span>Atendimento somente para indústrias. Não atendemos uso residencial nem automotivo.</span>
-            </p>
           </div>
-          <div
-            class="hero-art"
-            role="img"
-            aria-label="Seleção técnica do filtro de vapor culinário: vazão, pressão, temperatura, retenção e conexão, em torno do grau culinário de 1 µm"
-          >
-            <svg
-              class="strategy-orbit"
-              viewBox="0 0 720 660"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <radialGradient id="orbit-halo" cx=".5" cy=".57" r=".5">
-                  <stop stop-color="#8a99cb" stop-opacity=".32" />
-                  <stop offset=".65" stop-color="#acb6d8" stop-opacity=".18" />
-                  <stop offset="1" stop-color="#ebeef7" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient
-                  id="orbit-shell"
-                  x1=".08"
-                  y1=".08"
-                  x2=".83"
-                  y2=".94"
-                >
-                  <stop stop-color="#c0c6e1" stop-opacity=".6" />
-                  <stop offset=".29" stop-color="#ffffff" stop-opacity=".74" />
-                  <stop offset=".68" stop-color="#dfe2f0" stop-opacity=".34" />
-                  <stop offset="1" stop-color="#cfd4e8" stop-opacity=".68" />
-                </linearGradient>
-                <linearGradient
-                  id="orbit-fold"
-                  x1=".2"
-                  y1=".8"
-                  x2=".85"
-                  y2=".15"
-                >
-                  <stop stop-color="#8695c6" stop-opacity=".17" />
-                  <stop offset=".47" stop-color="#f9fafc" stop-opacity=".05" />
-                  <stop offset="1" stop-color="#ffffff" stop-opacity=".63" />
-                </linearGradient>
-                <linearGradient
-                  id="orbit-sweep"
-                  x1=".1"
-                  y1=".65"
-                  x2=".95"
-                  y2=".35"
-                >
-                  <stop stop-color="#798bc7" stop-opacity=".2" />
-                  <stop offset=".48" stop-color="#f7f8fc" stop-opacity=".2" />
-                  <stop offset="1" stop-color="#b8c0dd" stop-opacity=".26" />
-                </linearGradient>
-                <radialGradient id="orbit-mesh" cx=".49" cy=".55" r=".66">
-                  <stop stop-color="#e1e5f6" stop-opacity=".85" />
-                  <stop offset=".55" stop-color="#9da8d3" stop-opacity=".5" />
-                  <stop offset="1" stop-color="#bbc3e0" stop-opacity=".35" />
-                </radialGradient>
-                <linearGradient id="orbit-facet" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#f2f4fb" stop-opacity=".6" />
-                  <stop offset="1" stop-color="#8593c4" stop-opacity=".35" />
-                </linearGradient>
-                <radialGradient id="orbit-core" cx=".32" cy=".2" r=".9">
-                  <stop stop-color="#ffffff" />
-                  <stop offset=".7" stop-color="#f4f6fb" />
-                  <stop offset="1" stop-color="#cfd5eb" />
-                </radialGradient>
-                <filter
-                  id="orbit-shadow"
-                  x="-60%"
-                  y="-50%"
-                  width="220%"
-                  height="240%"
-                >
-                  <feDropShadow
-                    dx="0"
-                    dy="18"
-                    stdDeviation="18"
-                    flood-color="#40549a"
-                    flood-opacity=".3"
-                  />
-                </filter>
-              </defs>
-              <g class="orbit-motion orbit-halo-motion">
-                <ellipse
-                  cx="360"
-                  cy="367"
-                  rx="340"
-                  ry="287"
-                  fill="url(#orbit-halo)"
-                />
-              </g>
-              <g class="orbit-motion orbit-shell-motion">
-                <ellipse
-                  cx="320"
-                  cy="315"
-                  rx="330"
-                  ry="276"
-                  transform="rotate(-26 320 315)"
-                  fill="url(#orbit-shell)"
-                  stroke="#ffffff"
-                  stroke-opacity=".8"
-                  stroke-width="1"
-                />
-              </g>
-              <g class="orbit-motion orbit-fold-motion">
-                <ellipse
-                  cx="360"
-                  cy="315"
-                  rx="260"
-                  ry="290"
-                  transform="rotate(-17 360 315)"
-                  fill="url(#orbit-fold)"
-                  stroke="#bec5e0"
-                  stroke-opacity=".7"
-                  stroke-width=".75"
-                />
-              </g>
-              <g class="orbit-motion orbit-sweep-motion">
-                <ellipse
-                  cx="333"
-                  cy="341"
-                  rx="300"
-                  ry="225"
-                  transform="rotate(-32 333 341)"
-                  fill="url(#orbit-sweep)"
-                  stroke="#ffffff"
-                  stroke-opacity=".8"
-                  stroke-width=".8"
-                />
-              </g>
-              <path
-                d="M359 27C519 77 614 218 584 371C559 493 451 585 323 593"
-                fill="none"
-                stroke="#ffffff"
-                stroke-opacity=".65"
-                stroke-width=".8"
-              />
-              <circle
-                cx="360"
-                cy="315"
-                r="185"
-                fill="#f5f7fc"
-                fill-opacity=".15"
-                stroke="#7384b8"
-                stroke-width="1.35"
-              />
-              <path
-                d="M176 324A185 185 0 0 0 545 324"
-                fill="none"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-              <path
-                d="M360 130Q429 214 536 258Q491 353 469 465Q360 426 251 465Q232 351 184 258Q288 220 360 130Z"
-                fill="url(#orbit-mesh)"
-              />
-              <path d="M360 130 360 315 184 258Z" fill="url(#orbit-facet)" />
-              <path
-                d="M360 315 469 465 536 258Z"
-                fill="url(#orbit-facet)"
-                opacity=".65"
-              />
-              <path
-                d="M360 130 536 258 469 465 251 465 184 258Z"
-                fill="none"
-                stroke="#ffffff"
-                stroke-width="1.3"
-              />
-              <path
-                d="M360 130V315M536 258 360 315M469 465 360 315M251 465 360 315M184 258 360 315"
-                fill="none"
-                stroke="#f0f2fc"
-                stroke-opacity=".8"
-                stroke-width=".8"
-              />
-              <circle
-                cx="360"
-                cy="315"
-                r="87"
-                fill="#bcc4e1"
-                fill-opacity=".3"
-                stroke="#a9b3d7"
-                stroke-opacity=".5"
-                stroke-width=".7"
-              />
-              <g filter="url(#orbit-shadow)">
-                <circle
-                  cx="360"
-                  cy="315"
-                  r="60"
-                  fill="url(#orbit-core)"
-                  stroke="#ffffff"
-                  stroke-opacity=".9"
-                  stroke-width="1"
-                />
-                <text x="360" y="320" text-anchor="middle" font-size="31" font-weight="750" letter-spacing="-1" fill="#3f51a3">1 µm</text>
-                <text x="360" y="342" text-anchor="middle" font-size="8.5" font-weight="750" letter-spacing="1.6" fill="#20294e">GRAU CULINÁRIO</text>
-              </g>
-              <g
-                class="orbit-motion orbit-tracer-motion"
-                fill="none"
-                stroke="#5068b0"
-                stroke-width="1.5"
-                opacity=".8"
-              >
-                <circle
-                  cx="360"
-                  cy="315"
-                  r="199"
-                  stroke-dasharray="30 1220"
-                  stroke-linecap="round"
-                  transform="rotate(-90 360 315)"
-                />
-                <circle
-                  cx="360"
-                  cy="116"
-                  r="3.5"
-                  fill="#3c559b"
-                  stroke="#f6f7fd"
-                  stroke-width="2"
-                />
-              </g>
-              <g class="orbit-nodes" fill="#1b3172" stroke="#f4f5fb" stroke-width="4.5">
-                <circle cx="360" cy="130" r="7.5" />
-                <circle cx="536" cy="258" r="7.5" />
-                <circle cx="469" cy="465" r="7.5" />
-                <circle cx="251" cy="465" r="7.5" />
-                <circle cx="184" cy="258" r="7.5" />
-              </g>
-              <g
-                fill="#20294e"
-                font-size="17"
-                font-weight="750"
-                letter-spacing="1.8"
-              >
-                <text x="360" y="103" text-anchor="middle">VAZÃO</text>
-                <text x="552" y="237">PRESSÃO</text>
-                <text x="484" y="504">TEMPERATURA</text>
-                <text x="238" y="504" text-anchor="end">RETENÇÃO</text>
-                <text x="170" y="237" text-anchor="end">CONEXÃO</text>
-              </g>
+          <div class="hp-photo">
+            <span class="hp-dots hp-dots--top" aria-hidden="true"></span>
+            <span class="hp-dots hp-dots--bottom" aria-hidden="true"></span>
+            <div class="hp-shape">
+              <img class="hp-bg" src="/images/hero-ambiente-1600.webp"
+                srcset="/images/hero-ambiente-960.webp 960w, /images/hero-ambiente-1600.webp 1600w"
+                sizes="(min-width: 1024px) 60vw, 100vw" width="1600" height="900" alt=""
+                fetchpriority="high" decoding="async" />
+              <img class="hp-prod" src="/images/hero-produto.webp" width="490" height="540"
+                alt="Elementos filtrantes Parker em aço inox 316L para vapor culinário: um sinterizado e dois plissados"
+                decoding="async" />
+            </div>
+            <svg class="hp-contorno" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M.2 0C.1 .16 0 .35 0 .555C0 .73 .075 .9 .2 1M.576 1C.8 .89 .955 .69 1 .3" vector-effect="non-scaling-stroke" />
             </svg>
           </div>
+          <p class="hp-tag"><span aria-hidden="true"></span>Soluções <strong>Parker</strong></p>
+        </div>
+
+        <div class="hp-proofs">
+          <ul class="container">
+            <li class="trust-experience">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" /><path d="M16 9v7l5 3" /></svg>
+              <span><strong>41</strong> anos de<br />experiência acumulada</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m16 5 11 6-11 6-11-6Z" /><path d="m5 17 11 6 11-6" /></svg>
+              <span>Elementos Parker<br />sinterizados e plissados</span>
+            </li>
+            <!-- TODO (pendência 1): confirmar como dizer a área atendida (campanha: Brasil, exceto RJ). -->
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 29s9-8.6 9-15a9 9 0 0 0-18 0c0 6.4 9 15 9 15Z" /><circle cx="16" cy="14" r="3.5" /></svg>
+              <span>Atendimento a indústrias<br />de todo o país</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="container hp-needs">
+          <div class="hp-needs-head">
+            <h2 id="needs-title">O que você precisa resolver?</h2>
+            <span class="hp-needs-line" aria-hidden="true"></span>
+          </div>
+          <ul aria-labelledby="needs-title">
+            <li><a href="#cotacao" data-service="vapor-alimento">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M11 4c-2 3 2 5 0 8m5-8c-2 3 2 5 0 8m5-8c-2 3 2 5 0 8M5 17h22l-2 10H7Z" /></svg>
+              <span>Vapor que toca <br />o alimento</span></a></li>
+            <li><a href="#cotacao" data-service="vapor-bebidas">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 3h8v5l3 4v16H9V12l3-4Z" /><path d="M9 18h14" /></svg>
+              <span>Vapor para <br />bebidas</span></a></li>
+            <li><a href="#cotacao" data-service="equipamento-sanitario">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4 6 8v7c0 6.5 4.3 11 10 13 5.7-2 10-6.5 10-13V8Z" /><path d="m11.5 16 3 3 6-6" /></svg>
+              <span>Equipamento <br />sanitário</span></a></li>
+            <li><a href="#cotacao" data-service="retencao">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="11" /><circle cx="16" cy="16" r="5" /><path d="M16 2v5m0 18v5M2 16h5m18 0h5" /></svg>
+              <span>Retenção de <br />1 µm grau culinário</span></a></li>
+            <li><a href="#cotacao" data-service="reposicao">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="10" y="5" width="12" height="22" rx="2" /><path d="M14 9v14m4-14v14M7 10H4m3 6H4m3 6H4" /></svg>
+              <span>Repor elemento <br />filtrante</span></a></li>
+          </ul>
           <!-- Espaço reservado para o shortcode do chat (~310×460), conforme decisão do briefing. -->
           <div class="shortcode-slot" data-shortcode="chat" hidden></div>
-          <button class="hero-motion-toggle" type="button" hidden>
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path class="motion-pause" d="M5 3v10M11 3v10" />
-              <path class="motion-play" d="m5 3 7 5-7 5Z" /></svg
-            ><span>Pausar animação</span>
-          </button>
-        </div>
-        <div class="container trust-strip">
-          <div class="trust-experience">
-            <strong>41</strong><span>anos de experiência acumulada</span>
-          </div>
-          <div class="trust-b2b trust-parker">
-            <img src="/brand/parker.png" width="400" height="160" alt="Parker domnick hunter" decoding="async" />
-            <span>Soluções Parker</span>
-          </div>
-          <!-- TODO (pendência 1): confirmar como dizer a área atendida (campanha: Brasil, exceto RJ). -->
-          <div class="trust-international">
-            <svg class="icon"><use href="#i-globe" /></svg
-            ><span>Atendimento a indústrias<br /><strong>de todo o país.</strong></span>
-          </div>
         </div>
       </section>
 
@@ -1323,6 +1081,10 @@
                 <span>Espaço reservado para o formulário de cotação</span>
                 <small>[shortcode do formulário]</small>
               </div>
+              <p class="form-lgpd">
+                Seus dados são usados apenas para responder à sua solicitação de cotação, conforme a LGPD.
+                <a href="https://www.profiltro.com.br/politica-privacidade-br" target="_blank" rel="noopener noreferrer">Política de privacidade.</a>
+              </p>
             </div>
           </div>
         </div>

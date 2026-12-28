@@ -11,6 +11,7 @@ import "./recommendations.css";
 import "./faq.css";
 import "./contact.css";
 import "./profiltro.css";
+import "./lp01.css";
 
 type AnalyticsEvent = Record<string, string | number | boolean>;
 declare global {
