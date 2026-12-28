@@ -55,7 +55,9 @@ Originais em `src-assets/` (zip `LP05-Profiltro-imagens`). Derivados gerados por
 
 ## Efeitos
 
-Divisões arredondadas entre as seções (cartões empilhados), entrada ao rolar com escalonamento, elevação dos cards no hover, brilho nos botões, produto em destaque flutuando e anel da regeneração girando. Tudo desligado com `prefers-reduced-motion`.
+Divisões arredondadas entre as seções (cartões empilhados), entrada ao rolar com escalonamento, elevação dos cards no hover, brilho nos botões, produto em destaque flutuando e anel da regeneração girando (`src/profiltro.css`).
+
+Movimentos de acabamento em `src/motion.css` e `src/motion.ts`: entrada em cascata da primeira dobra, vértices do diagrama acendendo em sequência, contagem do "41", barra de progresso de leitura, linhas da jornada e das etapas se desenhando, tabela técnica e diferenciais entrando em sequência, luz que segue o cursor nos cards, inclinação 3D do produto e parallax suave do diagrama. Tudo desligado com `prefers-reduced-motion`; os efeitos de cursor só rodam com mouse.
 
 ## Mensuração
 

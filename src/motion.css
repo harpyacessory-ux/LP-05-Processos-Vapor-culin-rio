@@ -1,0 +1,233 @@
+/* Movimentos de acabamento da LP 05. Tudo fica estático com prefers-reduced-motion. */
+
+/* Barra de progresso de leitura (criada pelo motion.ts) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 3px;
+  background: linear-gradient(90deg, #8f9bd0, #3f51a3 60%, #20294e);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Luz que acompanha o cursor nos cards (span criado pelo motion.ts) */
+.solution-card,
+.application-list li,
+.contact-form-panel {
+  position: relative;
+}
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    #7d8ddb2e,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.has-spotlight:hover > .spotlight {
+  opacity: 1;
+}
+.has-spotlight > :not(.spotlight) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inclinação 3D do produto em destaque */
+.product-media {
+  perspective: 900px;
+}
+.product-media > img {
+  transform-style: preserve-3d;
+}
+.product-tilt {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada da primeira dobra, em cascata */
+  .hero-copy > *,
+  .hero-art,
+  .hero-reference .trust-strip > div {
+    animation: hero-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > .eyebrow { animation-delay: 0.05s; }
+  .hero-copy > h1 {
+    animation-name: hero-unveil;
+    animation-duration: 1.2s;
+    animation-delay: 0.15s;
+  }
+  .hero-copy > .hero-description { animation-delay: 0.35s; }
+  .hero-copy > .hero-actions { animation-delay: 0.5s; }
+  .hero-copy > .hero-audience { animation-delay: 0.62s; }
+  .hero-art {
+    animation-name: hero-orbit-in;
+    animation-duration: 1.6s;
+    animation-delay: 0.2s;
+  }
+  .hero-reference .trust-strip > div:nth-child(1) { animation-delay: 0.8s; }
+  .hero-reference .trust-strip > div:nth-child(2) { animation-delay: 0.92s; }
+  .hero-reference .trust-strip > div:nth-child(3) { animation-delay: 1.04s; }
+  .hero-copy > .eyebrow::after {
+    animation: line-draw 1.2s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: 0 50%;
+  }
+
+  /* Vértices do diagrama acendem em sequência */
+  .strategy-orbit .orbit-nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: node-glow 5s ease-in-out infinite;
+  }
+  .strategy-orbit .orbit-nodes circle:nth-child(2) { animation-delay: 1s; }
+  .strategy-orbit .orbit-nodes circle:nth-child(3) { animation-delay: 2s; }
+  .strategy-orbit .orbit-nodes circle:nth-child(4) { animation-delay: 3s; }
+  .strategy-orbit .orbit-nodes circle:nth-child(5) { animation-delay: 4s; }
+  .hero-reference[data-motion-paused="true"] .orbit-nodes circle {
+    animation-play-state: paused;
+  }
+
+  /* Linhas da jornada e do processo se desenham ao entrar na tela */
+  .js-reveal .approach .journey li:not(:last-child)::after {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js-reveal .approach .journey.revealed li:not(:last-child)::after {
+    transform: scaleX(1);
+  }
+  .js-reveal .approach .journey.revealed li:nth-child(2)::after { transition-delay: 0.15s; }
+  .js-reveal .approach .journey.revealed li:nth-child(3)::after { transition-delay: 0.3s; }
+  .js-reveal .approach .journey.revealed li:nth-child(4)::after { transition-delay: 0.45s; }
+  .js-reveal .process .process-steps::before {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  }
+  .js-reveal .process .process-steps.revealed::before {
+    transform: scaleX(1);
+  }
+  .js-reveal .process .process-steps::after {
+    opacity: 0;
+    transition: opacity 0.4s ease 1.4s;
+  }
+  .js-reveal .process .process-steps.revealed::after {
+    opacity: 1;
+  }
+  .approach .journey-number,
+  .process .process-steps li > span {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease;
+  }
+  .approach .journey li:hover .journey-number,
+  .process .process-steps li:hover > span {
+    transform: scale(1.08);
+  }
+
+  /* Linhas da tabela técnica entram em cascata */
+  .spec-wrap.revealed .spec-table tbody tr {
+    animation: item-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(3) { animation-delay: 0.1s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(4) { animation-delay: 0.15s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(5) { animation-delay: 0.2s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(6) { animation-delay: 0.25s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(7) { animation-delay: 0.3s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(8) { animation-delay: 0.35s; }
+  .spec-wrap.revealed .spec-table tbody tr:nth-child(9) { animation-delay: 0.4s; }
+
+  /* Diferenciais: a linha superior se desenha */
+  .differentials li {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .differentials li::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #3f51a3;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .revealed .differentials li::before,
+  .differentials.revealed li::before {
+    transform: scaleX(1);
+  }
+  .revealed .differentials li:nth-child(2)::before { transition-delay: 0.1s; }
+  .revealed .differentials li:nth-child(3)::before { transition-delay: 0.2s; }
+  .revealed .differentials li:nth-child(4)::before { transition-delay: 0.3s; }
+  .revealed .differentials li:nth-child(5)::before { transition-delay: 0.4s; }
+
+  /* Aspas e destaques em itálico respiram suavemente */
+  .authority .quote-mark {
+    animation: quote-breathe 7s ease-in-out infinite;
+  }
+
+  /* Fundos ilustrados se movem muito devagar */
+  .challenges-art .challenge-architecture,
+  .approach-art {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  /* Formulário: borda tracejada em movimento lento */
+  .shortcode-placeholder {
+    background-image: linear-gradient(110deg, #f4f6fc 40%, #e9ecf8 50%, #f4f6fc 60%);
+    background-size: 250% 100%;
+    animation: sheen 5s ease-in-out infinite;
+  }
+
+  /* Ícones dos cards giram levemente no hover */
+  .service-icon {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .solution-card:hover .service-icon {
+    transform: rotate(-8deg) scale(1.08);
+  }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-unveil {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(30px); }
+  to { opacity: 1; clip-path: inset(0 0 -20% 0); transform: none; }
+}
+@keyframes hero-orbit-in {
+  from { opacity: 0; transform: scale(0.92) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes node-glow {
+  0%, 70%, 100% { transform: scale(1); }
+  78% { transform: scale(1.45); }
+}
+@keyframes quote-breathe {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-6px) rotate(-2deg); }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-14px, 8px, 0); }
+}
+@keyframes sheen {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}

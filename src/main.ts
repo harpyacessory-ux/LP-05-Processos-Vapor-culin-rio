@@ -236,3 +236,5 @@ if (
     .querySelectorAll("[data-reveal]")
     .forEach((el) => observer.observe(el));
 }
+
+import "./motion";
