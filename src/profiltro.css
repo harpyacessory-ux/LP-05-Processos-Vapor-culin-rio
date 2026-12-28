@@ -1,0 +1,679 @@
+/* LP 05 PROFILTRO — vapor culinário. Ajustes sobre a estrutura herdada do template:
+   logo em imagem, selo Parker, cards de produto com foto, tabela técnica,
+   aplicações, diferenciais, dados para a cotação e espaço do formulário por shortcode. */
+
+/* Logo original (PNG com fundo branco), sem alteração */
+.brand-card .brand-logo {
+  width: auto;
+  height: 46px;
+  object-fit: contain;
+}
+.site-footer .brand-card {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+}
+.site-footer .brand-card .brand-logo {
+  height: 48px;
+}
+
+/* Hero */
+.hero-audience {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  max-width: 560px;
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hero-tag {
+  padding: 4px 11px;
+  border: 1px solid #b9c1e3;
+  border-radius: 999px;
+  background: #ffffffb3;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.parker-byline {
+  margin-top: 22px;
+}
+.parker-card {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 46px;
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border: 1px solid #d3d8ec;
+  border-radius: 8px;
+  background: #fff;
+}
+.parker-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.trust-parker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.trust-parker img {
+  width: 132px;
+  height: 53px;
+  object-fit: contain;
+}
+.trust-parker > span {
+  font-weight: 650;
+}
+
+/* Produtos */
+.solutions .product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.solutions .product-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+.product-media {
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+.product-media img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  filter: drop-shadow(0 26px 30px #20294e2e);
+}
+.product-card {
+  position: relative;
+}
+.solutions .product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  column-gap: 24px;
+}
+.solutions .product-card > * {
+  grid-column: 1;
+}
+.solutions .product-card > .product-thumb {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: start;
+  margin: 4px 0 0;
+}
+.product-thumb img {
+  width: auto;
+  height: 190px;
+  filter: drop-shadow(0 14px 16px #20294e26);
+}
+
+/* Etapas do atendimento: 4 passos */
+.process .process-steps.process-steps-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Tabela técnica (slot da seção de perfil) */
+.product-portrait {
+  background: radial-gradient(circle at 50% 40%, #3a4c8f 0%, #1c2650 62%, #111733 100%);
+}
+.product-portrait .portrait-photo {
+  inset: 6% 6% 26%;
+  width: 88%;
+  height: 68%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  filter: drop-shadow(0 24px 26px #0008);
+}
+.spec-wrap {
+  margin-top: 70px;
+}
+.spec-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.spec-scroll:focus-visible {
+  outline: 3px solid #4d5fa8;
+  outline-offset: 3px;
+}
+.spec-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.spec-table caption {
+  padding: 18px 22px 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+}
+.spec-table th,
+.spec-table td {
+  padding: 15px 22px;
+  border-bottom: 1px solid #e3e6f1;
+  text-align: left;
+  vertical-align: top;
+}
+.spec-table thead th {
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.spec-table tbody th {
+  width: 32%;
+  color: var(--ink);
+  font-weight: 700;
+}
+.spec-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.spec-table tbody tr:nth-child(even) {
+  background: #f6f7fc;
+}
+.spec-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Regeneração */
+.regen-visual svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Aplicações */
+.application-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+.application-list li {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border: 1px solid #c3cae6;
+  border-radius: 10px;
+  background: #ffffff9e;
+}
+.application-list strong {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.international .application-list span {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  white-space: normal;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Frase de autoridade + diferenciais */
+.authority .recommendations-copy h2 em {
+  display: block;
+}
+.differentials {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 46px;
+  padding-bottom: 70px;
+  list-style: none;
+}
+.differentials li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px 22px 0 0;
+  border-top: 2px solid #3f51a3;
+}
+.differentials li + li {
+  padding-left: 22px;
+  border-left: 1px solid #c8cee8;
+}
+.differentials strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.differentials span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Cotação */
+.quote-data {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid #ffffff2e;
+}
+.quote-data-title {
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.quote-data ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 26px;
+  list-style: none;
+  counter-reset: dado;
+}
+.quote-data li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 8px;
+  align-content: start;
+  counter-increment: dado;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.quote-data li::before {
+  content: counter(dado, decimal-leading-zero);
+  grid-row: span 2;
+  padding-top: 2px;
+  color: #aab5ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+.quote-data li span {
+  opacity: 0.78;
+  font-size: 14px;
+}
+.form-slot h3 {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+.form-slot .form-intro {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.shortcode-placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 420px;
+  margin-top: 26px;
+  padding: 24px;
+  border: 2px dashed #b9c1e3;
+  border-radius: 10px;
+  background: #f4f6fc;
+  color: var(--muted);
+  text-align: center;
+  font-size: 15px;
+}
+.shortcode-placeholder small {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+}
+
+/* Rodapé */
+.footer-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: start;
+  font-weight: 700;
+}
+.footer-site .icon {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 1150px) {
+  .differentials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+  .differentials li:nth-child(4) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .application-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .solutions .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .solutions .product-featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .product-media {
+    order: -1;
+  }
+  .process .process-steps.process-steps-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quote-data ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-reference .trust-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-reference .trust-strip .trust-parker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-left: 16px;
+  }
+  /* Tabela técnica em blocos por característica */
+  .spec-scroll {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .spec-table {
+    min-width: 0;
+  }
+  .spec-table caption {
+    display: block;
+    padding: 0 0 12px;
+  }
+  .spec-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+    width: auto;
+  }
+  .spec-table tbody tr {
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .spec-table tbody tr:nth-child(even) {
+    background: #fff;
+  }
+  .spec-table tbody th {
+    width: auto;
+    padding: 13px 16px 6px;
+    border: 0;
+  }
+  .spec-table td {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    padding: 6px 16px;
+    border: 0;
+  }
+  .spec-table td:last-child {
+    padding-bottom: 13px;
+  }
+  .spec-table td::before {
+    content: attr(data-label);
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .spec-table td[colspan]::before {
+    grid-column: 1 / -1;
+  }
+  .spec-table td[colspan] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .product-thumb img {
+    height: 120px;
+  }
+  .brand-card .brand-logo {
+    height: 38px;
+  }
+  .differentials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .differentials li,
+  .differentials li + li {
+    padding: 18px 0 0;
+    border-left: 0;
+  }
+  .application-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spec-table {
+    font-size: 14px;
+  }
+  .shortcode-placeholder {
+    min-height: 300px;
+  }
+  .trust-parker img {
+    width: 100px;
+    height: 40px;
+  }
+}
+
+/* ===== Divisões arredondadas entre as seções =====
+   Cada seção tem os cantos inferiores arredondados e se sobrepõe à seguinte,
+   que aparece por baixo das curvas (efeito de cartões empilhados). */
+main > section,
+.site-footer {
+  --round: 64px;
+  position: relative;
+}
+main > section:not(:last-child) {
+  border-bottom-left-radius: var(--round);
+  border-bottom-right-radius: var(--round);
+  box-shadow: 0 18px 40px -28px #20294e59;
+}
+main > section + section,
+.site-footer {
+  margin-top: calc(var(--round) * -1);
+  border-top: var(--round) solid transparent;
+}
+main > section:last-child {
+  border-bottom-left-radius: var(--round);
+  border-bottom-right-radius: var(--round);
+}
+main > section:nth-child(1) { z-index: 11; }
+main > section:nth-child(2) { z-index: 10; }
+main > section:nth-child(3) { z-index: 9; }
+main > section:nth-child(4) { z-index: 8; }
+main > section:nth-child(5) { z-index: 7; }
+main > section:nth-child(6) { z-index: 6; }
+main > section:nth-child(7) { z-index: 5; }
+main > section:nth-child(8) { z-index: 4; }
+main > section:nth-child(9) { z-index: 3; }
+main > section:nth-child(10) { z-index: 2; }
+.site-footer { z-index: 1; }
+@media (max-width: 680px) {
+  main > section,
+  .site-footer {
+    --round: 34px;
+  }
+}
+
+/* ===== Efeitos ===== */
+.site-header {
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.site-header.is-scrolled {
+  box-shadow: 0 10px 30px -18px #20294e66;
+}
+
+/* Cards: elevação no hover */
+.solution-card,
+.application-list li,
+.spec-scroll,
+.challenge-list details,
+.faq-list details {
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+.solution-card:hover,
+.application-list li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 46px -26px #20294e66;
+}
+.application-list li:hover {
+  border-color: #3f51a3;
+  background: #fff;
+}
+.differentials li {
+  transition: border-color 0.3s ease;
+}
+.differentials li:hover {
+  border-top-color: #7d8ddb;
+}
+.differentials li strong {
+  transition: color 0.3s ease;
+}
+.differentials li:hover strong {
+  color: var(--brand);
+}
+.spec-table tbody tr {
+  transition: background 0.25s ease;
+}
+.spec-table tbody tr:hover {
+  background: #e9ecf8;
+}
+
+/* Botões: brilho que atravessa no hover */
+.button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, #ffffff40 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.button:hover::after {
+  transform: translateX(120%);
+}
+
+/* Fotos de produto: zoom suave no hover do card */
+.product-media img,
+.product-thumb img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.solution-card:hover .product-media img {
+  transform: scale(1.04) rotate(-1deg);
+}
+.solution-card:hover .product-thumb img {
+  transform: translateY(-4px) scale(1.05);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada ao rolar: sobe e aparece, com escalonamento dos itens */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js-reveal [data-reveal].revealed {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .revealed .journey > li,
+  .revealed .process-steps > li,
+  .revealed .differentials > li,
+  .revealed .challenge-list > details,
+  .revealed.challenge-list > details,
+  .revealed.faq-list > details,
+  .revealed.journey > li,
+  .revealed.process-steps > li,
+  .revealed .differentials > li {
+    animation: item-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .revealed > li:nth-child(2), .revealed > details:nth-child(2), .revealed .differentials > li:nth-child(2) { animation-delay: 0.08s; }
+  .revealed > li:nth-child(3), .revealed > details:nth-child(3), .revealed .differentials > li:nth-child(3) { animation-delay: 0.16s; }
+  .revealed > li:nth-child(4), .revealed > details:nth-child(4), .revealed .differentials > li:nth-child(4) { animation-delay: 0.24s; }
+  .revealed > li:nth-child(5), .revealed > details:nth-child(5), .revealed .differentials > li:nth-child(5) { animation-delay: 0.32s; }
+  .revealed > details:nth-child(6) { animation-delay: 0.4s; }
+
+  /* Produto em destaque flutua levemente */
+  .product-media img {
+    animation: float 6s ease-in-out infinite;
+  }
+  .solution-card:hover .product-media img {
+    animation-play-state: paused;
+  }
+  /* Anel da regeneração gira devagar */
+  .regen-visual .regen-spin {
+    transform-box: view-box;
+    transform-origin: 260px 240px;
+    animation: spin 40s linear infinite;
+  }
+  /* Ponto de status pulsando */
+  .status-dot {
+    animation: pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 #3f51a359; }
+  80%, 100% { box-shadow: 0 0 0 10px #3f51a300; }
+}
+
+/* Respiro abaixo da curva da seção escura */
+.section.solutions {
+  padding-top: 64px;
+}
+@media (max-width: 680px) {
+  .section.solutions {
+    padding-top: 40px;
+  }
+}
