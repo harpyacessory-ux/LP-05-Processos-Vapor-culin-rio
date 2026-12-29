@@ -80,23 +80,19 @@ if (!reduced && finePointer) {
     });
   }
 
-  // Parallax do topo: o ambiente desliza para um lado e o produto para o outro
+  // Parallax do topo: a foto acompanha o cursor de leve
   const hero = document.querySelector<HTMLElement>(".hp-main");
   const bg = hero?.querySelector<HTMLElement>(".hp-bg");
-  const prod = hero?.querySelector<HTMLElement>(".hp-prod");
-  if (hero && bg && prod) {
+  if (hero && bg) {
     const ease = "0.9s cubic-bezier(0.2, 0.7, 0.2, 1)";
     bg.style.transition = `transform ${ease}`;
-    prod.style.transition = `margin ${ease}`;
     hero.addEventListener("pointermove", (event) => {
       const x = event.clientX / innerWidth - 0.5;
       const y = event.clientY / innerHeight - 0.5;
-      bg.style.transform = `scale(1.07) translate3d(${(x * -12).toFixed(1)}px, ${(y * -8).toFixed(1)}px, 0)`;
-      prod.style.margin = `0 0 ${(y * 8).toFixed(1)}px ${(x * 18).toFixed(1)}px`;
+      bg.style.transform = `scale(1.04) translate3d(${(x * -12).toFixed(1)}px, ${(y * -8).toFixed(1)}px, 0)`;
     });
     hero.addEventListener("pointerleave", () => {
       bg.style.transform = "";
-      prod.style.margin = "";
     });
   }
 }

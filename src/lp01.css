@@ -157,19 +157,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.04);
-}
-.hp-prod {
-  position: absolute;
-  bottom: 5%;
-  left: 50%;
-  width: auto;
-  height: 80%;
-  max-width: none;
-  translate: -50% 0;
-  filter: drop-shadow(0 26px 26px #0b153d47);
-  /* A foto original corta o elemento deitado na ponta direita: a ponta se dissolve no fundo. */
-  mask-image: linear-gradient(to right, black 74%, transparent 97%);
+  /* A foto é larga: os produtos ficam à esquerda do centro, longe da curva da direita. */
+  object-position: 17% 50%;
+  transform: scale(1.01);
 }
 .hp-contorno {
   display: none;
@@ -335,10 +325,8 @@
   .hp-shape {
     clip-path: url("#hp-curva");
   }
-  .hp-prod {
-    left: min(48%, 25rem);
-    bottom: 6%;
-    height: 82%;
+  .hp-bg {
+    object-position: 28% 50%;
   }
   .hp-contorno {
     position: absolute;
@@ -366,6 +354,9 @@
   .hp-photo {
     left: calc(50% - 5rem);
   }
+  .hp-bg {
+    object-position: 20% 50%;
+  }
   .hp-tag {
     position: absolute;
     z-index: 3;
@@ -378,6 +369,14 @@
     font-size: clamp(1.35rem, 1.6vw, 1.7rem);
     font-weight: 650;
     font-style: italic;
+  }
+  /* Clarão preso ao selo: garante a leitura sobre qualquer parte da foto. */
+  .hp-tag::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -70px -110px;
+    background: radial-gradient(closest-side, #f6f9fff2 30%, #f6f9ffa6 62%, #f6f9ff00);
   }
   .hp-tag strong {
     font-weight: 800;
@@ -592,11 +591,6 @@
   .hp-photo {
     animation: hp-photo-in 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
   }
-  .hp-prod {
-    animation:
-      hp-prod-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both,
-      hp-float 7s ease-in-out 1.7s infinite;
-  }
   .hp-dots {
     animation: hp-dots-drift 14s ease-in-out infinite alternate;
   }
@@ -614,14 +608,6 @@
 @keyframes hp-photo-in {
   from { opacity: 0; transform: translateX(48px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes hp-prod-in {
-  from { opacity: 0; transform: translateY(40px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes hp-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
 }
 @keyframes hp-dots-drift {
   from { background-position: 0 0, 10.5px 10.5px; }

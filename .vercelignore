@@ -4,3 +4,6 @@ test-results/
 playwright-report/
 README.md
 .env.example
+# arquivos recebidos por mensagem
+WhatsApp *
+videoplayback*

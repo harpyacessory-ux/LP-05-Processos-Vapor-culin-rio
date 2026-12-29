@@ -20,7 +20,7 @@ npm run test:e2e
 
 | Ordem | Bloco do template | Conteúdo na LP 05 |
 |---|---|---|
-| 1 | Hero (padrão da LP 01) | Topo claro: H1 com a palavra-chave, subtítulo, CTAs para `#cotacao`, aviso de público; foto do produto numa curva à direita; selo "Soluções Parker"; faixa com 3 provas; 5 cartões "O que você precisa resolver?" que levam à cotação |
+| 1 | Hero (padrão da LP 01) | Topo claro: H1 com a palavra-chave, subtítulo, CTAs para `#cotacao`, aviso de público; foto dos produtos numa indústria de alimentos, em curva à direita; selo "Soluções Parker"; faixa com 3 provas; 5 cartões "O que você precisa resolver?" que levam à cotação |
 | 2 | Desafios | Comitê de compra (qualidade, utilidades, manutenção, produção, compras) |
 | 3 | Abordagem (escura) | Seleção técnica: vazão, pressão, temperatura, retenção, conexão |
 | 4 | Soluções `#solucoes` | Produto em destaque + elementos sinterizado e plissado |
@@ -44,20 +44,20 @@ npm run test:e2e
 2. Modelos, códigos e tabela de vazão em kg/h.
 3. ΔP em fluxo inverso do sinterizado: 2 bar g (site) × 5 bar g (datasheet Parker).
 4. Declaração 3-A 609-03, se for citar a norma.
-5. Banner do hero (hoje: ambiente industrial da LP 01 da PROFILTRO com o produto recortado por cima) e fotos de aplicação.
+5. Confirmar a carcaça da foto do topo (a placa mostra modelo e limites que não estão no briefing) e fotos de aplicação.
 6. Clientes autorizados.
 7. Domínio/URL final, CEP, documento de autorização da logo Parker, vetor do logo Profiltro.
 8. Texto padrão de CTA da B2 (provisório: "Solicitar cotação").
 
 ## Imagens
 
-Originais em `src-assets/` (zip `LP05-Profiltro-imagens`). Derivados gerados por `node tools/prepare-images.mjs <package.json com @napi-rs/canvas>`: só redimensionamento, recorte das margens transparentes e compressão. Logos copiados sem alteração. O fundo do topo (`src-assets/hero-ambiente.jpg`) é o mesmo ambiente industrial da LP 01 da PROFILTRO; o produto do topo (`hero-produto.webp`) é o recorte justo de `vapor-elementos.png`. `tools/recolor.mjs` registra como os tons do template foram levados à cor da Profiltro.
+Originais em `src-assets/` (zip `LP05-Profiltro-imagens`). Derivados gerados por `node tools/prepare-images.mjs <package.json com @napi-rs/canvas>`: só redimensionamento, recorte das margens transparentes e compressão. Logos copiados sem alteração. A foto do topo (`src-assets/hero-vapor.jpg`) foi enviada pelo responsável em 29/12/2026; ela é quadrada, e o fundo foi alargado (laterais e teto) para caber na curva sem cortar os produtos. A `social-cover.png` recebeu a mesma foto depois de gerada: rodar a ferramenta de novo volta à arte antiga. `tools/recolor.mjs` registra como os tons do template foram levados à cor da Profiltro.
 
 ## Efeitos
 
 Divisões arredondadas entre as seções (cartões empilhados), entrada ao rolar com escalonamento, elevação dos cards no hover, brilho nos botões, produto em destaque flutuando e anel da regeneração girando (`src/profiltro.css`).
 
-Topo e cotação no padrão da LP 01 em `src/lp01.css`, com entrada em cascata, foto deslizando para dentro, produto flutuando e parallax do ambiente e do produto.
+Topo e cotação no padrão da LP 01 em `src/lp01.css`, com entrada em cascata, foto deslizando para dentro e parallax leve da foto.
 
 Movimentos de acabamento em `src/motion.css` e `src/motion.ts`: entrada em cascata da primeira dobra, vértices do diagrama acendendo em sequência, contagem do "41", barra de progresso de leitura, linhas da jornada e das etapas se desenhando, tabela técnica e diferenciais entrando em sequência, luz que segue o cursor nos cards, inclinação 3D do produto e parallax suave do diagrama. Tudo desligado com `prefers-reduced-motion`; os efeitos de cursor só rodam com mouse.
 
